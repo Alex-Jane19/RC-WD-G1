@@ -7,8 +7,8 @@ import { Component } from '@angular/core';
   templateUrl: './user-header.html',
 })
 export class UserHeader {
-  username = 'Oleksiy';
+  username = 'Alex';
   role = 'Frontend Developer';
-  avatarUrl = 'https://api.dicebear.com/9.x/initials/svg?seed=Oleksiy&backgroundColor=d4e9da&textColor=174d38';
+  avatarUrl = 'https://api.dicebear.com/9.x/initials/svg?seed=Alex&backgroundColor=d4e9da&textColor=174d38';
   isLoggedIn = true;
 }

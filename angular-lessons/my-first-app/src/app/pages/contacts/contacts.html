@@ -1,0 +1,68 @@
+<section class="contacts">
+
+  <h1>Contact Us</h1>
+  <p>Have a question? We'd love to hear from you.</p>
+
+  <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)">
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Your name"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="you@example.com"
+        required
+        email
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject *</label>
+      <input
+        type="text"
+        id="subject"
+        name="subject"
+        [(ngModel)]="subject"
+        placeholder="Subject of your message"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message *</label>
+      <textarea
+        id="message"
+        name="message"
+        [(ngModel)]="message"
+        placeholder="Your message"
+        required
+        rows="5"
+      ></textarea>
+    </div>
+
+    <button type="submit" [disabled]="contactForm.invalid">Send Message</button>
+
+  </form>
+
+  @if (isSubmitted) {
+    <p class="success-message">
+        Form submitted successfully!
+    </p>
+    }
+
+    <app-location-map></app-location-map>
+    
+</section>

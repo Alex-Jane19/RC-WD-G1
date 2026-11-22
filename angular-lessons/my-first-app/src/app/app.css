@@ -1,7 +1,51 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: var(--page-bg);
+}
+
+main {
+  min-height: 100vh;
+  background-color: var(--page-bg);
+}
+
 h1 {
   text-align: center;
   font-size: 30px;
   font-weight: 600;
   color: #334155;
   margin-bottom: 30px;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 20px;
+  background-color: var(--page-bg);
+  border-bottom: 1px solid #dce6dc;
+}
+
+.site-nav button {
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #64756a;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-nav button:hover,
+.site-nav button.active {
+  color: #244b38;
+  border-bottom-color: #357a56;
+}
+
+.site-nav button:focus-visible {
+  outline: 2px solid #357a56;
+  outline-offset: 4px;
 }

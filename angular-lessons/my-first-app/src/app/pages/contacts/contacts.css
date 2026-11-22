@@ -1,0 +1,100 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.contacts {
+  width: 100%;
+  padding: 70px 24px;
+  background-color: var(--page-bg);
+  color: #244b38;
+  box-sizing: border-box;
+}
+
+.contacts h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.contacts > p {
+  text-align: center;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.contacts form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #b7c9bd;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #244b38;
+  font: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #357a56;
+  box-shadow: 0 0 0 3px rgba(53, 122, 86, 0.12);
+}
+
+.contacts button {
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #244b38;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.contacts button:not(:disabled):hover {
+  background-color: #357a56;
+  transform: translateY(-2px);
+}
+
+.contacts button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.success-message {
+  max-width: 600px;
+  margin: 24px auto 0 !important;
+  padding: 14px;
+  background-color: #e7f3e9;
+  color: #24633d;
+  border-radius: 8px;
+  text-align: center;
+}
