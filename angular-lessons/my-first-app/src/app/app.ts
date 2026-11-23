@@ -1,17 +1,15 @@
 import { Component } from '@angular/core';
-import { DeveloperCard } from './developer-card/developer-card';
+import { RouterOutlet } from '@angular/router';
 import { UserHeader } from './user-header/user-header';
-import { OrderTracker } from './order-tracker/order-tracker';
-import { About } from './pages/about/about';
-import { Contacts } from './pages/contacts/contacts';
+import { Navigation } from './navigation/navigation';
 
 @Component({
-  imports: [DeveloperCard, UserHeader, OrderTracker, About, Contacts],
+  imports: [Navigation, UserHeader, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 
 export class App {
-  currentPage: 'home' | 'about' | 'contacts' = 'home';
+
 }

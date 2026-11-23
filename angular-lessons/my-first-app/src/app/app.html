@@ -1,40 +1,10 @@
 
-<nav class="site-nav" aria-label="Main navigation">
+<div class="site-nav">
+  <app-navigation></app-navigation>
+</div>
 
-  <button
-    type="button"
-    (click)="currentPage = 'home'"
-    [class.active]="currentPage === 'home'">
-    Home
-  </button>
-
-  <button
-    type="button"
-    (click)="currentPage = 'about'"
-    [class.active]="currentPage === 'about'">
-    About
-  </button>
-
-  <button
-    type="button"
-    (click)="currentPage = 'contacts'"
-    [class.active]="currentPage === 'contacts'">
-    Contacts
-  </button>
-
-</nav>
-
+<app-user-header></app-user-header>
 
 <main>
-
-  @if (currentPage === 'home') {
-    <app-user-header></app-user-header>
-    <app-order-tracker></app-order-tracker>
-    <app-developer-card></app-developer-card>
-  } @else if (currentPage === 'about') {
-    <app-about></app-about>
-  } @else if (currentPage === 'contacts') {
-    <app-contacts></app-contacts>
-  }
-
+  <router-outlet></router-outlet>
 </main>

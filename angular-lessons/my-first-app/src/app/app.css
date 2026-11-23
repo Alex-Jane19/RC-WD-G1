@@ -24,7 +24,6 @@ h1 {
   gap: 24px;
   padding: 20px;
   background-color: var(--page-bg);
-  border-bottom: 1px solid #dce6dc;
 }
 
 .site-nav button {
