@@ -222,6 +222,55 @@ h2 {
 .footer-inner strong { color: var(--text); }
 .site-footer a { color: var(--green); text-decoration: none; }
 
+.project-info > p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.7;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 5px 12px;
+  background-color: #e4f0e6;
+  border-radius: 5px;
+  color: var(--green);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.latest-milestone {
+  max-width: 900px;
+  margin-top: 20px;
+  padding: 16px 23px;
+  background-color: #edf3eb;
+  border-left: 3px solid var(--green);
+  border-radius: 0 6px 6px 0;
+}
+
+.milestone-label {
+  color: var(--green);
+  font-size: .7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.latest-milestone p {
+  margin-top: 6px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
 @media (max-width: 680px) {
   .header-inner { flex-wrap: wrap; gap: 15px; padding-block: 18px; }
   .header-github { margin-left: auto; }
