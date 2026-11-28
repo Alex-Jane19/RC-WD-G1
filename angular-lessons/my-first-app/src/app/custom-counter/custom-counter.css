@@ -1,0 +1,41 @@
+.custom-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d2ddd1;
+}
+
+.custom-counter p {
+  color: #627368;
+  font-size: 13px;
+  margin: 0;
+}
+
+.counter-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #244b37;
+}
+
+.custom-counter button {
+  background-color: #315c43;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 24px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-counter button:hover {
+  background-color: #244b37;
+}
+
+.custom-counter button:active {
+  background-color: #193829;
+}

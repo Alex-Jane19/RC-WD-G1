@@ -1,3 +1,24 @@
 <app-order-tracker></app-order-tracker>
 
 <app-developer-card></app-developer-card>
+
+<section class="counter-section">
+  <h2>Custom Counter</h2>
+  <p class="counter-description">Angular Two-Way Data Binding</p>
+
+  <div class="counter-grid">
+    <div class="counter-panel">
+      <h3>Signal Binding</h3>
+      <p>Parent component value: {{ parentCount() }}</p>
+
+      <app-custom-counter [(count)]="parentCount"></app-custom-counter>
+    </div>
+
+    <div class="counter-panel">
+      <h3>Property Binding</h3>
+      <p>Parent component value: {{ parentSimpleCount }}</p>
+
+      <app-custom-counter [(count)]="parentSimpleCount"></app-custom-counter>
+    </div>
+  </div>
+</section>
