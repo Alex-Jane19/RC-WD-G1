@@ -22,3 +22,52 @@
     </div>
   </div>
 </section>
+
+<section class="directives-section">
+  <h2>Directive Playground</h2>
+  <p class="section-description">
+    Reusable element behavior in Angular.
+  </p>
+
+  <div class="directive-grid">
+    <div class="directive-block">
+      <h3>Highlight Directive</h3>
+      <p>Hover over the elements below.</p>
+
+      <div class="highlight-item" appHighlight="#dcebd7">
+        Green highlight
+      </div>
+
+      <div class="highlight-item" appHighlight="#f5ebcd">
+        Yellow highlight
+      </div>
+
+      <div class="highlight-item" appHighlight="#dce8ef">
+        Blue highlight
+      </div>
+    </div>
+
+    
+    <div class="directive-block">
+      <h3>Numbers Only Directive</h3>
+      <p>Enter digits without letters or special characters.</p>
+
+      <div class="numbers-input-group">
+        <label for="numbers-input">Enter a number</label>
+
+        <input
+          id="numbers-input"
+          type="text"
+          inputmode="numeric"
+          placeholder="e.g. 123456"
+          appNumbersOnly
+        >
+
+        <span class="input-hint">
+          Only digits (0–9) are allowed.
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
