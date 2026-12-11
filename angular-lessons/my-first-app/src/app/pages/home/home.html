@@ -71,3 +71,53 @@
 
   </div>
 </section>
+
+
+<section class="pipes-demo" aria-labelledby="pipes-title">
+  <h2 id="pipes-title">Angular Pipes</h2>
+
+  <p class="pipes-intro">
+    Formatting text and masking personal details.
+  </p>
+
+  <div class="pipes-grid">
+    <article class="pipe-panel">
+      <h3>Truncate Text</h3>
+
+      <div class="pipe-example">
+        <span class="example-label">Original text</span>
+        <p>{{ longDescription }}</p>
+      </div>
+
+      <div class="pipe-example">
+        <span class="example-label">Default limit · 20 characters</span>
+        <p>{{ longDescription | truncate }}</p>
+      </div>
+
+      <div class="pipe-example">
+        <span class="example-label">Custom ending · 50 characters</span>
+        <p>
+          {{ longDescription | truncate:50:' [read more]' }}
+        </p>
+      </div>
+    </article>
+
+    <article class="pipe-panel">
+      <h3>Mask Details</h3>
+
+      <div class="pipe-example">
+        <span class="example-label">Card number</span>
+        <p class="masked-value">{{ cardNumber | mask }}</p>
+      </div>
+
+      <div class="pipe-example">
+        <span class="example-label">Phone number</span>
+        <p class="masked-value">{{ phoneNumber | mask }}</p>
+      </div>
+
+      <p class="pipe-note">
+        Only the last four characters remain visible.
+      </p>
+    </article>
+  </div>
+</section>

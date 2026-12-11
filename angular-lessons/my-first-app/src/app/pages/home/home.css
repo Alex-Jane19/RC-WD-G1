@@ -164,3 +164,98 @@
   color: #6b756c;
   font-size: 12px;
 }
+
+
+/* Pipes block */
+.pipes-demo {
+  max-width: 960px;
+  margin: 60px auto 40px;
+  padding: 32px 0 0;
+  border-top: 1px solid #dce4d9;
+  color: #244632;
+}
+
+.pipes-demo h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pipes-intro {
+  margin: 12px 0 24px;
+  color: #657263;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pipes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 560px;
+  margin: 0 auto;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pipe-panel {
+  min-width: 0;
+  padding: 16px;
+  background-color: transparent;
+  border: 1px solid #dce4d9;
+  border-radius: 8px;
+}
+
+.pipe-panel h3 {
+  margin: 16px 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce4d9;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pipe-example + .pipe-example {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #dce4d7;
+}
+
+.example-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #63705f;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pipe-example p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pipe-example .masked-value {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+}
+
+.pipe-note {
+  margin: 20px 0 0;
+  color: #657263;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .pipes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pipe-panel {
+    padding: 16px;
+  }
+}

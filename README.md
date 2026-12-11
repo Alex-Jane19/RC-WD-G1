@@ -42,7 +42,7 @@ The root `index.html` is the portfolio homepage. Learning materials are organize
 Explore the deployed exercises and projects:
 
 - [Portfolio Homepage](https://alex-jane19.github.io/RC-WD-G1/) — A responsive portfolio website built with HTML and CSS.
-- [Angular Application](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/) — An Angular application featuring Home, About, and Contacts pages, client-side routing, lazy loading, a contact form, an interactive map, and dynamic UI components.
+- [Evergreen Studio](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/) — An Angular application featuring Home, About, and Contacts pages, client-side routing, lazy loading, a contact form, an interactive map, and dynamic UI components.
 
 ---
 
