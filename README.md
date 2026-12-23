@@ -25,7 +25,7 @@ The root `index.html` is the portfolio homepage. Learning materials are organize
 - **HTML & CSS Lessons** — Page structure, styling, and layouts.
 - **JavaScript Lessons** — Programming fundamentals, DOM manipulation, asynchronous JavaScript, and APIs.
 - **TypeScript Lessons** — Types, interfaces, classes, generics, modules, and Webpack.
-- **Angular Lessons** — Components, templates, data binding, conditional rendering, forms, routing, lazy loading, and interactive UI elements.
+- **Angular Lessons** — Components, templates, data binding, directives, pipes, forms, routing, lazy loading, signals, services, and dependency injection.
 
 
 ## Learning Progress
@@ -42,7 +42,7 @@ The root `index.html` is the portfolio homepage. Learning materials are organize
 Explore the deployed exercises and projects:
 
 - [Portfolio Homepage](https://alex-jane19.github.io/RC-WD-G1/) — A responsive portfolio website built with HTML and CSS.
-- [Evergreen Studio](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/) — An Angular application featuring Home, About, and Contacts pages, client-side routing, lazy loading, a contact form, an interactive map, and dynamic UI components.
+- [Evergreen Studio](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/) — An Angular application featuring reusable components, reactive state management, dynamic routing, a contact form, an interactive map, and a fully responsive [blog](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/#/blog) with search, category filtering, and sorting.
 
 ---
 

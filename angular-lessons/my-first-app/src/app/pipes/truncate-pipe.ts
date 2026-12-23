@@ -4,6 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'truncate',
   standalone: true,
 })
+
 export class TruncatePipe implements PipeTransform {
   transform(
     value: string | null | undefined,

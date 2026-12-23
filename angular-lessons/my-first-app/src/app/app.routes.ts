@@ -1,16 +1,38 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 
-// Lazy loading for About and Contacts pages
-
 export const routes: Routes = [
-  { path: '', component: Home },
+  {
+    path: '',
+    component: Home,
+  },
 
-  { path: 'about', loadComponent: () =>
-      import('./pages/about/about').then(m => m.About),},
+  {
+    path: 'about',
+    loadComponent: () =>
+      import('./pages/about/about').then(m => m.About),
+  },
 
-  { path: 'contacts', loadComponent: () =>
-      import('./pages/contacts/contacts').then(m => m.Contacts),},
+  {
+    path: 'blog',
+    loadComponent: () =>
+      import('./features/blog/post-list').then(m => m.PostList),
+  },
 
-  { path: '**', redirectTo: '' },
+  {
+    path: 'blog/:id',
+    loadComponent: () =>
+      import('./features/blog/post-details').then(m => m.PostDetails),
+  },
+
+  {
+    path: 'contacts',
+    loadComponent: () =>
+      import('./pages/contacts/contacts').then(m => m.Contacts),
+  },
+
+  {
+    path: '**',
+    redirectTo: '',
+  },
 ];

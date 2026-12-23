@@ -1,0 +1,164 @@
+:host {
+  display: block;
+}
+
+/* Main container */
+
+.post-container {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 28px 0 60px;
+}
+
+/* Back navigation */
+
+.eg .back-link {
+  display: inline-flex;
+  align-items: center;
+  color: #103f20;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.eg .back-link:hover {
+  color: #52795b;
+  text-decoration: none;
+  transform: translateX(-4px);
+}
+
+/* Article header */
+
+.article-header {
+  max-width: 1100px;
+  margin: 24px auto 36px;
+  text-align: center;
+}
+
+.article-category {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #355846;
+}
+
+.eg .article-header h1 {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: clamp(40px, 5.3vw, 80px);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* Article information */
+
+.article-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+  color: #355846;
+  font-size: 17px;
+}
+
+.separator {
+  color: #68836b;
+}
+
+/* Article cover */
+
+.article-cover {
+  width: 100%;
+  aspect-ratio: 2.8 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.article-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Article content */
+
+.eg .article-content {
+  max-width: 880px;
+  margin: 48px auto 0;
+  color: #102f1c;
+}
+
+.article-excerpt {
+  margin: 0 0 32px;
+  font-family: var(--serif);
+  font-size: clamp(25px, 2.2vw, 36px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.article-text {
+  margin: 0;
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* Loading and error states */
+
+.post-message {
+  padding: 100px 20px;
+  text-align: center;
+  color: #52795b;
+}
+
+.post-message p {
+  margin-top: 18px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .post-container {
+    padding: 24px 0 40px;
+  }
+
+  .article-header {
+    margin: 30px auto;
+  }
+
+  .article-category {
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .article-meta {
+    margin-top: 20px;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .article-cover {
+    aspect-ratio: 1.8 / 1;
+    border-radius: 14px;
+  }
+
+  .eg .article-content {
+    margin-top: 30px;
+  }
+
+  .article-excerpt {
+    margin-bottom: 22px;
+  }
+}

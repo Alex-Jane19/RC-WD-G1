@@ -1,0 +1,112 @@
+<div class="eg">
+  <section class="blog-container">
+
+    <!-- Blog header -->
+    <div class="split wide blog-hero">
+      <div>
+        <h1>Studio blog</h1>
+        <p>Notes on development, design and life at Evergreen.</p>
+      </div>
+
+      <img
+        class="blog-illustration"
+        src="evergreen/art/cabin.webp"
+        alt="A cozy cabin surrounded by evergreen trees"
+      />
+    </div>
+
+    @if (!posts()) {
+      <p class="blog-message">Loading articles...</p>
+    } @else {
+
+      <!-- Blog filters -->
+      <div class="blog-toolbar">
+
+        <div class="category-filters">
+          @for (category of categories(); track category) {
+            <button
+              type="button"
+              class="category-button"
+              [class.active]="selectedCategory() === category"
+              [attr.aria-pressed]="selectedCategory() === category"
+              (click)="selectCategory(category)"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+
+        <!-- Search and sorting -->
+        <div class="blog-controls">
+
+          <div class="search-box">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+
+            <input
+              #searchInput
+              type="search"
+              placeholder="Search articles"
+              aria-label="Search articles"
+              (input)="searchQuery.set(searchInput.value)"
+            />
+          </div>
+
+          <select
+            #sortSelect
+            aria-label="Sort articles"
+            (change)="sortOrder.set(sortSelect.value)"
+          >
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+
+        </div>
+      </div>
+
+      <!-- Blog posts -->
+      <div class="grid">
+        @for (post of filteredPosts(); track post.id) {
+
+          <a
+            class="post-card"
+            [routerLink]="['/blog', post.id]"
+            >
+
+            <div class="post-image">
+              <img
+                [src]="post.imageUrl"
+                [alt]="post.title"
+              />
+            </div>
+
+            <small>
+              {{ post.category }} · {{ post.date | date:'MMM d, y' }}
+            </small>
+
+            <h2 class="post-title">{{ post.title }}</h2>
+
+            </a>
+
+        } @empty {
+          <p class="blog-message">
+            No articles found. Try another search or category.
+          </p>
+        }
+      </div>
+
+    }
+
+  </section>
+</div>
