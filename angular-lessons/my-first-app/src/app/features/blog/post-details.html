@@ -7,10 +7,31 @@
     </a>
 
     <!-- Loading state -->
-    @if (post() === undefined) {
-      <p class="post-message">Loading article...</p>
+@if (postState().status === 'loading') {
 
-    } @else if (post(); as article) {
+  <p class="post-message">Loading article...</p>
+
+} @else if (postState().status === 'error') {
+
+  <!-- Server error -->
+  <div class="post-error" role="alert">
+
+    <h2>Something went wrong</h2>
+
+    <p>Unable to load the article. Please try again later.</p>
+
+    <button
+      type="button"
+      class="retry-button"
+      (click)="retry()"
+    >
+      <span aria-hidden="true">↻</span>
+      Try again
+    </button>
+
+  </div>
+
+} @else if (post(); as article) {
 
       <!-- Article header -->
       <div class="article-header">
@@ -22,9 +43,11 @@
         <h1>{{ article.title }}</h1>
 
         <div class="article-meta">
-          <span>Evergreen Studio</span>
-          <span class="separator">·</span>
-          <span>{{ article.date | date:'MMMM d, y' }}</span>
+            <span>{{ article.author }}</span>
+            <span class="separator">·</span>
+            <span>{{ article.date | date:'MMMM d, y' }}</span>
+            <span class="meta-divider"></span>
+            <app-like-button [post]="article"></app-like-button>
         </div>
 
       </div>

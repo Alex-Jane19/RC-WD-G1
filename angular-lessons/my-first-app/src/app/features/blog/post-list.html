@@ -15,9 +15,29 @@
       />
     </div>
 
-    @if (!posts()) {
-      <p class="blog-message">Loading articles...</p>
-    } @else {
+    @if (posts() === undefined) {
+        <p class="blog-message">Loading articles...</p>
+
+        } @else if (posts() === null) {
+
+        <div class="blog-error" role="alert">
+
+            <h2>Something went wrong</h2>
+
+            <p>Unable to load articles. Please try again later.</p>
+
+            <button
+            type="button"
+            class="retry-button"
+            (click)="retry()"
+            >
+            <span aria-hidden="true">↻</span>
+            Try again
+            </button>
+
+        </div>
+
+        } @else {
 
       <!-- Blog filters -->
       <div class="blog-toolbar">
@@ -59,6 +79,7 @@
               type="search"
               placeholder="Search articles"
               aria-label="Search articles"
+              [value]="searchQuery()"
               (input)="searchQuery.set(searchInput.value)"
             />
           </div>
@@ -66,45 +87,68 @@
           <select
             #sortSelect
             aria-label="Sort articles"
+            [value]="sortOrder()"
             (change)="sortOrder.set(sortSelect.value)"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
+            <option value="popular">Most popular</option>
           </select>
 
         </div>
       </div>
 
+      <!-- Reset filters -->
+        @if (hasActiveFilters()) {
+        <div class="filter-actions">
+            <button
+            type="button"
+            class="reset-button"
+            (click)="resetFilters()"
+            >
+            <span aria-hidden="true">↺</span>
+            Reset filters
+            </button>
+        </div>
+        }
+
       <!-- Blog posts -->
-      <div class="grid">
+        <div class="grid">
         @for (post of filteredPosts(); track post.id) {
 
-          <a
-            class="post-card"
-            [routerLink]="['/blog', post.id]"
+            <article class="post-card">
+
+            <a
+                class="post-link"
+                [routerLink]="['/blog', post.id]"
             >
+                <div class="post-image">
+                <img
+                    [src]="post.imageUrl"
+                    [alt]="post.title"
+                />
+                </div>
 
-            <div class="post-image">
-              <img
-                [src]="post.imageUrl"
-                [alt]="post.title"
-              />
-            </div>
+                <small>
+                {{ post.category }} · {{ post.date | date:'MMM d, y' }}
+                </small>
 
-            <small>
-              {{ post.category }} · {{ post.date | date:'MMM d, y' }}
-            </small>
-
-            <h2 class="post-title">{{ post.title }}</h2>
-
+                <h2 class="post-title">{{ post.title }}</h2>
             </a>
 
+            <app-like-button
+                class="card-like"
+                [post]="post"
+            ></app-like-button>
+
+            </article>
+
         } @empty {
-          <p class="blog-message">
+            <p class="blog-message">
             No articles found. Try another search or category.
-          </p>
+            </p>
         }
-      </div>
+        </div>
 
     }
 

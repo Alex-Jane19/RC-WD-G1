@@ -162,3 +162,19 @@
     margin-bottom: 22px;
   }
 }
+
+
+/* Article metadata divider */
+
+.meta-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #a1b09f;
+  margin: 0 6px;
+}
+
+@media (max-width: 600px) {
+  .meta-divider {
+    display: none;
+  }
+}

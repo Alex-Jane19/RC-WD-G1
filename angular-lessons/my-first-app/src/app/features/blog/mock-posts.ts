@@ -10,6 +10,9 @@ export const MOCK_POSTS: Post[] = [
     date: new Date('2026-12-20'),
     imageUrl: 'evergreen/art/post0.webp',
     coverUrl: 'evergreen/art/covers/1.webp',
+    author: 'Evergreen Studio',
+    likesCount: 0,
+    isLiked: false,
   },
 
   {
@@ -21,6 +24,9 @@ export const MOCK_POSTS: Post[] = [
     date: new Date('2026-12-17'),
     imageUrl: 'evergreen/art/post1.webp',
     coverUrl: 'evergreen/art/covers/2.webp',
+    author: 'Evergreen Studio',
+    likesCount: 0,
+    isLiked: false,
   },
 
   {
@@ -32,6 +38,9 @@ export const MOCK_POSTS: Post[] = [
   date: new Date('2026-12-14'),
   imageUrl: 'evergreen/art/post2.webp',
   coverUrl: 'evergreen/art/covers/3.webp',
+  author: 'Evergreen Studio',
+  likesCount: 0,
+  isLiked: false,
 },
 
 {
@@ -43,6 +52,9 @@ export const MOCK_POSTS: Post[] = [
   date: new Date('2026-12-11'),
   imageUrl: 'evergreen/art/post3.webp',
   coverUrl: 'evergreen/art/covers/4.webp',
+  author: 'Evergreen Studio',
+  likesCount: 0,
+  isLiked: false,
 },
 
 {
@@ -54,6 +66,9 @@ export const MOCK_POSTS: Post[] = [
   date: new Date('2026-12-08'),
   imageUrl: 'evergreen/art/post4.webp',
   coverUrl: 'evergreen/art/covers/5.webp',
+  author: 'Evergreen Studio',
+  likesCount: 0,
+  isLiked: false,
 },
 
 {
@@ -65,5 +80,8 @@ export const MOCK_POSTS: Post[] = [
   date: new Date('2026-12-05'),
   imageUrl: 'evergreen/art/post5.webp',
   coverUrl: 'evergreen/art/covers/6.webp',
+  author: 'Evergreen Studio',
+  likesCount: 0,
+  isLiked: false,
 },
 ];

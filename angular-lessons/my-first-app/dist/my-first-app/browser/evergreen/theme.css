@@ -336,3 +336,72 @@
     font-size: clamp(37px, 10vw, 58px);
   }
 }
+
+/* Shared error messages */
+
+.eg .blog-error,
+.eg .post-error {
+  max-width: 600px;
+  margin: 70px auto;
+  padding: 40px 24px;
+  text-align: center;
+  background-color: #f0f3eb;
+  border-radius: 18px;
+}
+
+.eg .blog-error h2,
+.eg .post-error h2 {
+  margin-bottom: 16px;
+  font-size: 36px;
+  color: #103f20;
+}
+
+.eg .blog-error p,
+.eg .post-error p {
+  margin: 0;
+  font-size: 17px;
+  color: #52795b;
+}
+
+/* Shared retry button */
+
+.eg .retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 24px;
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 10px;
+  background-color: #103f20;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.eg .retry-button:hover {
+  background-color: #245834;
+  transform: translateY(-2px);
+}
+
+.eg .retry-button span {
+  font-size: 20px;
+  transition: transform 0.4s ease;
+}
+
+.eg .retry-button:hover span {
+  transform: rotate(180deg);
+}
+
+.eg .retry-button:active {
+  transform: translateY(0);
+}
