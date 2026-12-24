@@ -1,6 +1,6 @@
 # Evergreen Studio
 
-Angular 22 course project for lessons 44–53. The site includes a filterable journal, full articles, related stories, reading progress, syntax highlighting, a contact form that opens an email draft, and an author workspace.
+Angular course project. The site includes a filterable journal, full articles, related stories, reading progress, syntax highlighting, a contact form that opens an email draft, and an author workspace.
 
 ## Quick start on Windows
 

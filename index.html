@@ -1,162 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="description" content="RC-WD-G1 — my frontend development portfolio, from HTML and CSS to Angular.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RC-WD-G1 project</title>
-    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/main.css">
-</head>
-
-<body id="top">
-
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="RC-WD-G1 — home">RC<span>.</span></a>
-
-        <nav aria-label="Main navigation">
-          <ul class="nav-list">
-            <li><a href="#top" aria-current="page">Home</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#progress">Progress</a></li>
-            <li><a href="#projects">Projects</a></li>
-          </ul>
-        </nav>
-
-        <a class="header-github" href="https://github.com/Alex-Jane19/RC-WD-G1" target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RC · Frontend portfolio</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="css/homepage.css" />
+  </head>
+  <body>
+    <header id="top">
+      <a class="logo" href="#top">RC<span>.</span></a>
+      <nav>
+        <a href="#top">Home</a><a href="#skills">Skills</a
+        ><a href="#progress">Progress</a><a href="#projects">Projects</a>
+      </nav>
+      <a
+        href="https://github.com/Alex-Jane19/RC-WD-G1"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub ↗</a
+      >
     </header>
-
     <main>
-      <section class="hero container" aria-labelledby="hero-heading">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> FRONTEND DEVELOPMENT JOURNEY</p>
-        <h1 id="hero-heading">RC-WD-G1 project</h1>
-        <p class="hero-description">
-          A little space for my frontend development journey — from the first HTML and CSS pages
-          to JavaScript, TypeScript, and Angular projects. Learning by building, one step at a time.
+      <section class="hero">
+        <small>RC-WD-G1 · Frontend portfolio</small>
+        <h1>Learning<br />by building.</h1>
+        <p>
+          From my first lines of HTML to a working Angular blog, one project at
+          a time.
         </p>
-
-        <p class="currently">Currently learning: <strong>Angular</strong></p>
-      </section>
-
-      <section class="section section-muted" id="skills" aria-labelledby="skills-heading">
-        <div class="container">
-          <div class="section-heading-row">
-            <h2 id="skills-heading">Technologies &amp; tools</h2>
-          </div>
-
-          <ul class="skill-list" aria-label="Technologies and tools">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-            <li>TypeScript</li>
-            <li>Angular</li>
-            <li>Webpack</li>
-            <li>Git &amp; GitHub</li>
-          </ul>
-
+        <div class="actions">
+          <a class="btn" href="#projects">Explore projects ↘</a
+          ><a href="#progress">My progress ↓</a>
         </div>
       </section>
-
-      <section class="section" id="progress" aria-labelledby="progress-heading">
-        <div class="container">
-          <div class="section-heading-row">
-            <h2 id="progress-heading">Learning progress</h2>
-          </div>
-
-          <ul class="progress-list">
-            <li>
-              <span class="progress-name"><span class="progress-check" aria-hidden="true">✓</span>HTML &amp; CSS Fundamentals</span>
-              <span class="status status-done">Completed</span>
-            </li>
-            <li>
-              <span class="progress-name"><span class="progress-check" aria-hidden="true">✓</span>JavaScript Fundamentals</span>
-              <span class="status status-done">Completed</span>
-            </li>
-            <li>
-              <span class="progress-name"><span class="progress-check" aria-hidden="true">✓</span>TypeScript Fundamentals</span>
-              <span class="status status-done">Completed</span>
-            </li>
-            <li>
-              <span class="progress-name"><span class="progress-check" aria-hidden="true">✓</span>Webpack Basics</span>
-              <span class="status status-done">Completed</span>
-            </li>
-            <li>
-              <span class="progress-name"><span class="progress-working" aria-hidden="true">↻</span>Angular</span>
-              <span class="status status-active">In progress</span>
-            </li>
-          </ul>
-
-          <div class="latest-milestone">
-            <span class="milestone-label">Latest milestone</span>
-            <p>Lesson 53 — Angular Blog, Authentication &amp; Article Management</p>
-          </div>
-
+      <section id="skills">
+        <h3>Technologies & tools</h3>
+        <div class="tags">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span
+          ><span>TypeScript</span><span>Angular</span><span>RxJS</span
+          ><span>Node.js</span><span>Express</span><span>Git</span
+          ><span>GitHub</span>
         </div>
       </section>
-
-      <section class="section section-muted" id="projects" aria-labelledby="projects-heading">
-        <div class="container">
-          <div class="section-heading-row">
-            <h2 id="projects-heading">Live projects</h2>
+      <section id="projects">
+        <div>
+          <small>Featured project</small>
+          <h2>Evergreen Studio</h2>
+          <p>
+            I built a blog where readers can discover articles and authors can
+            write, preview and publish their own stories.
+          </p>
+          <div class="row">
+            <img
+              src="angular-lessons/my-first-app/public/evergreen/pine.svg"
+              alt=""
+            />
+            Angular · TypeScript · RxJS · Express
           </div>
-
-          <div class="project-list">
-
-            <article class="project-row">
-              <div class="project-info">
-                <h3>Evergreen Studio</h3>
-                <p>
-                    A responsive Angular blog with author profiles, personal likes,
-                    a post editor and image uploads. Try the browser demo or run
-                    the Express API locally for JWT authentication.
-                </p>
-
-                <ul class="project-tags">
-                  <li>Angular</li>
-                  <li>TypeScript</li>
-                  <li>CSS</li>
-                  <li>Signals</li>
-                  <li>RxJS</li>
-                </ul>
-              </div>
-
-              <a class="project-link"
-                href="https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/#/"
-                target="_blank"
-                rel="noopener noreferrer">
-                View live project <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-
-            <article class="project-row">
-              <div class="project-info">
-                <h3>GitHub Repository</h3>
-                <p>All lessons and experiments, collected in one place.</p>
-              </div>
-
-              <a class="project-link"
-                href="https://github.com/Alex-Jane19/RC-WD-G1"
-                target="_blank"
-                rel="noopener noreferrer">
-                View repository <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-
+          <div class="actions">
+            <a
+              class="btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/#/"
+              >View live project ↗</a
+            ><a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/Alex-Jane19/RC-WD-G1/tree/main/angular-lessons/my-first-app"
+              >Source code ↗</a
+            >
           </div>
+        </div>
+        <a
+          class="shot"
+          href="https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/#/blog"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><img alt="Evergreen Studio blog" src="images/evergreen-blog.jpg"
+        /></a>
+      </section>
+      <section id="progress">
+        <small>Course timeline</small>
+        <h2>Learning progress</h2>
+        <div class="steps">
+          <div>HTML & CSS<span>Completed</span></div>
+          <div>JavaScript<span>Completed</span></div>
+          <div>TypeScript<span>Completed</span></div>
+          <div>Webpack<span>Completed</span></div>
+          <div>Angular<span>In progress</span></div>
+        </div>
+        <div class="mile">
+          <small>Latest milestone</small>
+          <h3>Lesson 53 — Angular Blog, Authentication & Article Management</h3>
         </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p><strong>RC-WD-G1</strong> · Learning, building, improving.</p>
-        <p>© 2026 RC-WD-G1 <span aria-hidden="true">·</span> <a href="#top">Back to top ↑</a></p>
-      </div>
+    <footer>
+      <a class="logo" href="#top">RC<span>.</span></a
+      ><span>© 2026 RC-WD-G1</span><a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>
