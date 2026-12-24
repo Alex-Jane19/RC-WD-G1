@@ -36,8 +36,7 @@ The root `index.html` is the portfolio homepage. Learning materials are organize
 - ✅ JavaScript Fundamentals
 - ✅ TypeScript Fundamentals
 - ✅ Webpack Basics
-- 🔄 Angular — In Progress
-
+- ✅ Angular 
 
 ## Live Projects
 
@@ -45,6 +44,7 @@ Explore the deployed exercises and projects:
 
 - [Portfolio Homepage](https://alex-jane19.github.io/RC-WD-G1/) — A responsive portfolio website built with HTML and CSS.
 - [Evergreen Studio](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/) — An Angular application featuring reusable components, reactive state management, dynamic routing, a contact form, an interactive map, and a fully responsive [blog](https://alex-jane19.github.io/RC-WD-G1/angular-lessons/my-first-app/dist/my-first-app/browser/#/blog) with search, category filtering, and sorting.
+  The GitHub Pages demo stores test accounts and articles in the current browser only. For server authentication, run the [Angular + Express project](angular-lessons/my-first-app/README.md) locally.
 
 ---
 

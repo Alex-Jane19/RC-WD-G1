@@ -1,0 +1,75 @@
+<div class="eg">
+  <main>
+    <div class="split auth">
+      <div>
+        <img
+          class="round"
+          [src]="signup ? 'evergreen/art/signup.webp' : 'evergreen/art/login.webp'"
+          alt=""
+        />
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="account">
+        <h1>{{ signup ? 'Join Evergreen' : 'Welcome back' }}</h1>
+        <p>
+          {{
+            signup
+              ? 'Create an account to start writing.'
+              : 'Log in to your Evergreen Studio account.'
+          }}
+        </p>
+        @if (demo) {
+          <p class="notice">
+            Browser demo · Stored only in this browser. Use a fictional email and a test password.
+          </p>
+        }
+        @if (signup) {
+          <label
+            >Full name<input
+              formControlName="name"
+              autocomplete="name"
+              placeholder="Your name"
+              maxlength="60"
+              aria-describedby="name-error" /></label
+          ><app-field-error id="name-error" [control]="form.controls.name" />
+        }
+        <label
+          >Email<input
+            formControlName="email"
+            type="email"
+            autocomplete="username"
+            placeholder="you@example.com"
+            aria-describedby="email-error" /></label
+        ><app-field-error id="email-error" [control]="form.controls.email" />
+        <label
+          >Password<input
+            formControlName="password"
+            type="password"
+            [attr.autocomplete]="signup ? 'new-password' : 'current-password'"
+            placeholder="8–128 characters"
+            aria-describedby="password-error" /></label
+        ><app-field-error id="password-error" [control]="form.controls.password" />
+        @if (signup) {
+          <label
+            >Confirm password<input
+              type="password"
+              formControlName="repeat"
+              autocomplete="new-password"
+              placeholder="Repeat your password"
+              aria-describedby="repeat-error" /></label
+          ><app-field-error id="repeat-error" [control]="form.controls.repeat" />
+        }
+        @if (error()) {
+          <p role="alert">{{ error() }}</p>
+        }
+        <button class="primary action" [disabled]="pending() || form.pending">
+          {{ pending() ? 'Please wait…' : signup ? 'Sign up' : 'Log in' }}
+        </button>
+        <p>
+          <a [routerLink]="signup ? '/login' : '/signup'" [queryParams]="{ returnUrl }">{{
+            signup ? 'Already have an account? Log in' : 'Don’t have an account? Sign up'
+          }}</a>
+        </p>
+      </form>
+    </div>
+  </main>
+</div>

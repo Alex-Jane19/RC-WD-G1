@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  min-width: 0;
+  margin: 26px 0;
+}
+
+/* Code container */
+
+.code-block {
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #123d2b;
+  color: #f5f7ef;
+}
+
+/* Code header */
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 42px;
+  padding: 12px 18px 0 24px;
+}
+
+.code-language {
+  color: #c5dace;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Copy button */
+
+.code-header .copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px 8px;
+
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #dce9df;
+
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.code-header .copy-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.code-header .copy-button:focus-visible {
+  outline: 2px solid #c7e6a3;
+  outline-offset: 3px;
+}
+
+.code-header .copy-button.copied {
+  color: #c7e6a3;
+}
+
+.code-header .copy-button.copy-error {
+  color: #ffb982;
+}
+
+/* Code content */
+
+.code-block pre {
+  margin: 0;
+  padding: 12px 24px 24px;
+  overflow-x: auto;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+
+.code-block code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: #f5f7ef;
+
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Scrollbar */
+
+.code-block pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.code-block pre::-webkit-scrollbar-thumb {
+  background-color: #52795b;
+  border-radius: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+  :host {
+    margin: 22px 0;
+  }
+
+  .code-block {
+    border-radius: 12px;
+  }
+
+  .code-header {
+    padding: 10px 12px 0 16px;
+  }
+
+  .code-language {
+    font-size: 13px;
+  }
+
+  .code-block pre {
+    padding: 10px 16px 18px;
+  }
+
+  .code-block code {
+    font-size: 13px;
+  }
+}

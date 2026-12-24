@@ -1,0 +1,29 @@
+<div class="eg">
+  <main>
+    <section class="hero">
+      <img class="" src="evergreen/art/hero.webp" alt="" />
+      <h1>Websites built<br />to grow with you.</h1>
+      <p>We design and build accessible websites for growing businesses.</p>
+      <div class="row">
+        <a routerLink="/blog" class="btn primary">Explore our blog ↗</a>
+        <a routerLink="/about" class="">About us →</a>
+      </div>
+    </section>
+    <div class="row between">
+      <h2>Latest articles</h2>
+      <a routerLink="/blog" class="">View all posts →</a>
+    </div>
+    <div class="grid latest">
+      @for (post of posts() ?? []; track post.id) {
+        <a [routerLink]="['/blog', post.id]"
+          ><span class="latest-cover"><img [src]="post.imageUrl" alt="" /></span><small
+            >{{ post.category }} · {{ post.date | date: 'MMM d, y' }}</small
+          ><strong>{{ post.title }}</strong></a
+        >
+      } @empty {
+        <p>{{ posts() === undefined ? 'Loading articles…' : 'Articles unavailable.' }}</p>
+      }
+    </div>
+    <a class="playground" routerLink="/playground">Course playground →</a>
+  </main>
+</div>

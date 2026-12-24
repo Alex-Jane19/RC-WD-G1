@@ -2,13 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import {
-  Subject,
-  catchError,
-  of,
-  startWith,
-  switchMap,
-} from 'rxjs';
+import { Subject, catchError, of, startWith, switchMap } from 'rxjs';
 
 import { BlogService } from './blog.service';
 import { BlogFiltersService } from './blog-filters.service';
@@ -24,6 +18,9 @@ export class PostList {
   private readonly blogService = inject(BlogService);
   private readonly filtersService = inject(BlogFiltersService);
 
+  constructor() {
+    this.blogService.reset();
+  }
   // Reload trigger
   private readonly reload$ = new Subject<void>();
 
@@ -34,16 +31,16 @@ export class PostList {
 
       switchMap(() =>
         this.blogService.getPosts().pipe(
-          catchError(error => {
+          catchError((error) => {
             console.error('Failed to load posts:', error);
 
             return of(null);
           }),
 
-          startWith(undefined)
-        )
-      )
-    )
+          startWith(undefined),
+        ),
+      ),
+    ),
   );
 
   // Shared filters
@@ -54,14 +51,15 @@ export class PostList {
   // Get unique categories
   readonly categories = computed(() => [
     'All posts',
-    ...new Set(this.posts()?.map(post => post.category)),
+    ...new Set(this.posts()?.map((post) => post.category)),
   ]);
 
   // Check if any filters are active
-  readonly hasActiveFilters = computed(() =>
-    this.selectedCategory() !== 'All posts' ||
-    this.searchQuery() !== '' ||
-    this.sortOrder() !== 'newest'
+  readonly hasActiveFilters = computed(
+    () =>
+      this.selectedCategory() !== 'All posts' ||
+      this.searchQuery() !== '' ||
+      this.sortOrder() !== 'newest',
   );
 
   // Filter and sort posts
@@ -73,15 +71,11 @@ export class PostList {
     const order = this.sortOrder();
 
     return posts
-      .map(post => updates[post.id] ?? post)
+      .map((post) => updates[post.id] ?? post)
 
-      .filter(post =>
-        category === 'All posts' || post.category === category
-      )
+      .filter((post) => category === 'All posts' || post.category === category)
 
-      .filter(post =>
-        post.title.toLowerCase().includes(query)
-      )
+      .filter((post) => post.title.toLowerCase().includes(query))
 
       .sort((a, b) => {
         switch (order) {
@@ -89,15 +83,22 @@ export class PostList {
             return a.date.getTime() - b.date.getTime();
 
           case 'popular':
-            return (
-              b.likesCount - a.likesCount ||
-              b.date.getTime() - a.date.getTime()
-            );
+            return b.likesCount - a.likesCount || b.date.getTime() - a.date.getTime();
 
           default:
             return b.date.getTime() - a.date.getTime();
         }
       });
+  });
+
+  // Statistics for currently displayed articles
+  readonly postStats = computed(() => {
+    const posts = this.filteredPosts();
+
+    return {
+      total: posts.length,
+      likes: posts.reduce((sum, post) => sum + post.likesCount, 0),
+    };
   });
 
   // Select category

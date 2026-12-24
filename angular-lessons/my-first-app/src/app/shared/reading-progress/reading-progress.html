@@ -1,0 +1,14 @@
+<!-- Reading progress indicator -->
+<div
+  class="reading-progress"
+  role="progressbar"
+  aria-label="Reading progress"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  [attr.aria-valuenow]="progress()"
+>
+  <div
+    class="reading-progress-bar"
+    [style.transform]="'scaleX(' + progress() / 100 + ')'"
+  ></div>
+</div>

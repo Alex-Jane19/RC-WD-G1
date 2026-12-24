@@ -405,3 +405,197 @@
 .eg .retry-button:active {
   transform: translateY(0);
 }
+
+/* =========================================
+   Evergreen — Syntax highlighting
+   ========================================= */
+
+/* Keywords */
+
+.eg .hljs .hljs-keyword,
+.eg .hljs .hljs-selector-tag {
+  color: #ffb982;
+}
+
+/* Strings */
+
+.eg .hljs .hljs-string,
+.eg .hljs .hljs-template-variable {
+  color: #c7e6a3;
+}
+
+/* Functions and classes */
+
+.eg .hljs .hljs-title,
+.eg .hljs .hljs-function .hljs-title,
+.eg .hljs .hljs-title.function_,
+.eg .hljs .hljs-title.class_ {
+  color: #9ddfcb;
+}
+
+/* Numbers and literals */
+
+.eg .hljs .hljs-number,
+.eg .hljs .hljs-literal,
+.eg .hljs .hljs-symbol {
+  color: #f3d596;
+}
+
+/* Comments */
+
+.eg .hljs .hljs-comment,
+.eg .hljs .hljs-quote {
+  color: #a4bfae;
+  font-style: italic;
+}
+
+/* Angular decorators */
+
+.eg .hljs .hljs-meta {
+  color: #ffca9e;
+}
+
+/* HTML tags */
+
+.eg .hljs .hljs-name,
+.eg .hljs .hljs-tag {
+  color: #ffb982;
+}
+
+/* Attributes */
+
+.eg .hljs .hljs-attr,
+.eg .hljs .hljs-attribute {
+  color: #b5dfd5;
+}
+
+/* Built-in types */
+
+.eg .hljs .hljs-built_in,
+.eg .hljs .hljs-type {
+  color: #a9d8ed;
+}
+
+/* Variables and properties */
+
+.eg .hljs .hljs-variable,
+.eg .hljs .hljs-property {
+  color: #e6efe1;
+}
+
+/* Operators */
+
+.eg .hljs .hljs-operator {
+  color: #ffca9e;
+}
+
+.eg .account h1 {
+  font-size: clamp(40px, 5vw, 76px);
+  font-style: normal;
+}
+.eg .notice {
+  background: #e6eedf;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+.eg [role='alert'] {
+  color: #923b20;
+}
+.eg form.ng-submitted .ng-invalid {
+  border-color: #a14021;
+}
+.eg .writer {
+  padding-top: 32px;
+}
+.eg .tools {
+  gap: 6px;
+}
+.eg .tools button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.eg .panel textarea {
+  border: 0;
+  padding: 16px 0;
+  line-height: 1.6;
+  margin: 0;
+}
+.eg input[hidden] {
+  display: none;
+}
+.eg .writer img,
+.eg .latest img,
+.eg .list img {
+  aspect-ratio: 1.9;
+  object-fit: cover;
+}
+.eg .writer article h3 {
+  margin: 24px 0;
+}
+.eg .hint,
+.eg .playground {
+  font-size: 15px;
+  color: #47654f;
+}
+.eg .playground {
+  display: inline-block;
+  margin-top: 32px;
+}
+.eg main,
+.eg .article-header,
+.eg .list {
+  overflow-wrap: anywhere;
+}
+.eg .content-paragraph {
+  white-space: pre-line;
+}
+.eg button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+@media (max-width: 768px) {
+  .eg .split {
+    row-gap: 32px;
+  }
+  .eg .hero {
+    margin-bottom: 40px;
+  }
+  .eg .auth img {
+    max-height: 230px;
+    object-fit: cover;
+  }
+  .eg .edit {
+    grid-template-columns: 1fr;
+  }
+  .eg .list > div:last-child {
+    grid-column: 1/-1;
+  }
+}
+
+.eg .latest > a:hover {
+  text-decoration: none;
+}
+.eg .latest-cover {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.eg .latest .latest-cover img {
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+.eg .latest > a:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eg .latest .latest-cover img {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Keep the contact form in place when opening the map */
+.eg .split:has(app-location-map) {
+  align-items: start;
+}

@@ -1,14 +1,14 @@
+import { Auth } from '../core/auth';
+import { inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-user-header',
   styleUrl: './user-header.css',
   templateUrl: './user-header.html',
 })
 export class UserHeader {
-  username = 'Alex';
-  role = 'Frontend Developer';
-  avatarUrl = 'https://api.dicebear.com/9.x/initials/svg?seed=Alex&backgroundColor=d4e9da&textColor=174d38';
-  isLoggedIn = true;
+  readonly auth = inject(Auth);
 }

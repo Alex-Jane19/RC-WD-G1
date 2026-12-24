@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* Article body */
+
+.article-body {
+  color: #102f1c;
+  overflow-wrap: anywhere;
+}
+
+/* Paragraphs */
+
+.article-body .content-paragraph {
+  margin: 0 0 18px;
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(17px, 1.3vw, 21px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: #102f1c;
+}
+
+/* Section headings */
+
+.article-body .content-heading {
+  margin: 40px 0 16px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  color: #102f1c;
+  text-wrap: balance;
+}
+
+/* Quick tip */
+
+.article-body .quick-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 36px 0;
+  padding: 22px 26px;
+  border-left: 3px solid #52795b;
+  border-radius: 0 12px 12px 0;
+  background-color: #e9f0e4;
+  color: #184c35;
+}
+
+.quick-tip .tip-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #355e42;
+}
+
+.quick-tip h3 {
+  margin: 0 0 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #103f20;
+}
+
+.quick-tip p {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #284b35;
+}
+
+/* Quotes */
+
+.article-body .content-quote {
+  margin: 36px 0;
+  padding: 8px 0 8px 28px;
+  border-left: 3px solid #91aa8e;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #355846;
+}
+
+/* Remove unnecessary bottom spacing */
+
+.article-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+  .article-body .content-heading {
+    margin-top: 36px;
+    margin-bottom: 16px;
+  }
+
+  .article-body .content-paragraph {
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .article-body .quick-tip {
+    gap: 12px;
+    margin: 28px 0;
+    padding: 18px;
+  }
+
+  .quick-tip p {
+    font-size: 15px;
+  }
+
+}

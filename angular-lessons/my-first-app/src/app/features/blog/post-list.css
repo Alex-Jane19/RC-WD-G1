@@ -376,3 +376,23 @@
   transform: rotate(-90deg);
 }
 
+/* Blog statistics */
+
+.eg .blog-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 24px 0 20px;
+
+  color: #587064;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.eg .stats-separator {
+  color: #8da398;
+}
+

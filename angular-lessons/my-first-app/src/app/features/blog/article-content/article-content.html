@@ -1,0 +1,76 @@
+<div class="article-body">
+
+  @for (block of blocks(); track $index) {
+
+    @switch (block.type) {
+
+      <!-- Paragraph -->
+      @case ('paragraph') {
+        @if(block.text.startsWith('- ')){
+        <ul>@for(item of block.text.split('\n');track $index){<li>{{item.startsWith('- ') ? item.slice(2) : item}}</li>}</ul>
+        }@else{
+        <p class="content-paragraph">@for(part of parts(block.text);track $index){@if(part.startsWith('**')&&part.endsWith('**')&&part.length>4){<strong>{{part.slice(2,-2)}}</strong>}@else if(part.startsWith('*')&&part.endsWith('*')&&part.length>2){<em>{{part.slice(1,-1)}}</em>}@else{<span>{{part}}</span>}}</p>
+        }
+      }
+
+      <!-- Section heading -->
+      @case ('heading') {
+        <h2 class="content-heading">
+          {{ block.text }}
+        </h2>
+      }
+
+      <!-- Code example -->
+        @case ('code') {
+
+        <app-code-block
+            [code]="block.code"
+            [language]="block.language"
+        />
+
+        }
+
+      <!-- Quick tip -->
+      @case ('tip') {
+        <aside class="quick-tip">
+
+          <svg
+            class="tip-icon"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 18h6
+                 M10 22h4
+                 M8 14a6 6 0 1 1 8 0
+                 c-1 1-1 2-1 2H9s0-1-1-2"
+            />
+          </svg>
+
+          <div>
+            <h3>Quick tip</h3>
+            <p>{{ block.text }}</p>
+          </div>
+
+        </aside>
+      }
+
+      <!-- Quote -->
+      @case ('quote') {
+        <blockquote class="content-quote">
+          {{ block.text }}
+        </blockquote>
+      }
+
+    }
+
+  }
+
+</div>

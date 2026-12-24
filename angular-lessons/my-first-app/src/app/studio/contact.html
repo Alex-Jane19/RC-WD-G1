@@ -1,0 +1,40 @@
+<div class="eg">
+  <main>
+    <div class="split">
+      <form #form="ngForm" (ngSubmit)="send(form)">
+        <h1>Contact us</h1>
+        <p>Have a project in mind? Tell us about it.</p>
+        <label>Name<input name="name" ngModel required placeholder="Your name" /></label>
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            email
+            ngModel
+            required
+            placeholder="you@example.com"
+        /></label>
+        <label
+          >Subject<input name="subject" ngModel required placeholder="Project inquiry"
+        /></label>
+        <label
+          >Message<textarea
+            name="message"
+            ngModel
+            required
+            rows="4"
+            placeholder="Write your message here…"
+          ></textarea>
+        </label>
+        <button class="primary">Open email draft ↗</button>
+        <p role="status">{{ status() }}</p>
+      </form>
+      <div>
+        <img class="round" src="evergreen/art/contacts.webp" alt="" />
+        <p>hello&#64;evergreen.studio</p>
+        <p>Kharkiv, Ukraine</p>
+        <app-location-map />
+      </div>
+    </div>
+  </main>
+</div>

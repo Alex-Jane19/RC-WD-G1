@@ -1,0 +1,94 @@
+<div class="eg">
+  <main class="writer">
+    <a routerLink="/profile">← Back to my posts</a><br /><br />
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+    @if (ready()) {
+      <div class="row between">
+        <h1>{{ id ? 'Edit post' : 'Create post' }}</h1>
+        <div class="row compact">
+          <button (click)="preview.set(!preview())">
+            {{ preview() ? 'Continue editing' : 'Preview' }}
+          </button>
+          <button class="primary" (click)="publish()" [disabled]="busy()">
+            {{ id ? 'Save changes' : 'Publish →' }}
+          </button>
+        </div>
+      </div>
+      @if (demo) {
+        <p class="notice">Browser demo · Publishing saves this post only in this browser.</p>
+      }
+      @if (preview()) {
+        <article>
+          <h2>{{ title || 'Untitled' }}</h2>
+          <p>{{ user()?.name }} · {{ category }}</p>
+          <img class="round" [src]="imageUrl" alt="" />
+          <h3>{{ excerpt }}</h3>
+          <app-article-content [blocks]="parse(content)" />
+        </article>
+      } @else {
+        <div class="split edit">
+          <div>
+            <label
+              >Post title<input
+                [(ngModel)]="title"
+                maxlength="120"
+                placeholder="Give your story a title"
+            /></label>
+            <label for="body">Content</label>
+            <div class="panel">
+              <div class="row tools">
+                <button (click)="format(area, '## ')">Heading</button>
+                <button aria-label="Bold" (click)="format(area, '**')"><b>B</b></button>
+                <button aria-label="Italic" (click)="format(area, '*')"><i>I</i></button>
+                <button aria-label="List" (click)="format(area, '- ')">List</button>
+                <button (click)="format(area, '> ')">Quote</button>
+                <button (click)="format(area, '! ')">Tip</button>
+                <button (click)="format(area, 'code')">&lt;/&gt; Code</button>
+              </div>
+              <textarea
+                #area
+                id="body"
+                rows="16"
+                maxlength="40000"
+                [(ngModel)]="content"
+                placeholder="Write your story. Separate paragraphs with a blank line."
+              ></textarea>
+            </div>
+          </div>
+          <div>
+            <h3>Cover image</h3>
+            <br /><img class="round" [src]="imageUrl" alt="Cover preview" /><br />
+            <input
+              #file
+              hidden
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              (change)="upload(file)"
+            />
+            <button (click)="file.click()" [disabled]="busy()">Replace image</button>
+            <p class="hint">JPEG, PNG or WebP · up to 5 MB</p>
+            <label
+              >Category<select [(ngModel)]="category">
+                <option>Development</option>
+                <option>Design</option>
+                <option>Studio</option>
+              </select></label
+            >
+            Author
+            <p>{{ user()?.name }}</p>
+            <label
+              >Excerpt<textarea
+                [(ngModel)]="excerpt"
+                maxlength="350"
+                rows="3"
+                placeholder="Introduce your article"
+              ></textarea>
+            </label>
+          </div>
+        </div>
+      }
+    }
+  </main>
+</div>

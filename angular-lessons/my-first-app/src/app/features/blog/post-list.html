@@ -112,6 +112,27 @@
         </div>
         }
 
+        <!-- Blog statistics -->
+        @if (postStats().total > 0) {
+          <div class="blog-stats" aria-live="polite">
+
+            <span>
+              {{ postStats().total }}
+              {{ postStats().total === 1 ? 'article' : 'articles' }}
+            </span>
+
+            <span class="stats-separator" aria-hidden="true">
+              ·
+            </span>
+
+            <span>
+              {{ postStats().likes }}
+              {{ postStats().likes === 1 ? 'like' : 'likes' }}
+            </span>
+
+          </div>
+}
+
       <!-- Blog posts -->
         <div class="grid">
         @for (post of filteredPosts(); track post.id) {

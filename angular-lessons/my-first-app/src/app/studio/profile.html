@@ -1,0 +1,115 @@
+<div class="eg">
+  <main>
+    @if (auth.user(); as u) {
+      <div class="split">
+        <div>
+          <h1>My profile</h1>
+          <br />
+          <div class="row">
+            <img class="avatar" src="evergreen/art/avatar.webp" alt="" />
+            <h3>{{ u.name }}</h3>
+          </div>
+          <p>{{ u.role === 'admin' ? 'Administrator' : 'Author' }} · {{ u.email }}</p>
+          @if (demo) {
+            <p class="notice">Browser demo · Changes are local to this browser.</p>
+            <button type="button" [disabled]="busy()" (click)="switchRole()">
+              {{ u.role === 'admin' ? 'Try author view' : 'Try admin view' }}
+            </button>
+          }
+          @if (!mode()) {
+            <div class="row compact">
+              <button (click)="open('profile')">Edit profile</button
+              ><button (click)="open('password')">Change password</button>
+            </div>
+          } @else {
+            <form (ngSubmit)="save()" ngNativeValidate>
+              @if (mode() === 'profile') {
+                <label
+                  >Full name<input
+                    name="name"
+                    [(ngModel)]="name"
+                    required
+                    minlength="2"
+                    maxlength="60"
+                /></label>
+              } @else {
+                <label
+                  >Current password<input
+                    name="current"
+                    [(ngModel)]="current"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                /></label>
+                <label
+                  >New password<input
+                    name="password"
+                    [(ngModel)]="password"
+                    type="password"
+                    minlength="8"
+                    maxlength="128"
+                    required
+                    autocomplete="new-password"
+                /></label>
+                <label
+                  >Confirm password<input
+                    name="repeat"
+                    [(ngModel)]="repeat"
+                    type="password"
+                    required
+                    autocomplete="new-password"
+                /></label>
+              }
+              <div class="row compact">
+                <button class="primary" [disabled]="busy()">Save changes</button
+                ><button type="button" (click)="open('')">Cancel</button>
+              </div>
+            </form>
+          }
+          <p role="status">{{ status() }}</p>
+        </div>
+        <img class="fade" src="evergreen/art/desk.webp" alt="" />
+      </div>
+      <div class="row between">
+        <h2>My posts · {{ posts()?.length ?? 0 }}</h2>
+        <a routerLink="/editor" class="btn primary">+ Create post</a>
+      </div>
+      <br />
+      @if (posts(); as list) {
+        @for (p of list; track p.id) {
+          <div class="list">
+            <img class="round" [src]="p.imageUrl" alt="" />
+            <a [routerLink]="['/blog', p.id]"
+              ><small>{{ p.category }} · {{ p.date | date: 'MMM d, y' }}</small
+              ><strong>{{ p.title }}</strong></a
+            >
+            <div class="row compact">
+              <a [routerLink]="['/editor', p.id]" class="btn">Edit</a
+              ><button [disabled]="busy()" (click)="remove(p)">Delete</button>
+            </div>
+          </div>
+        } @empty {
+          <p>Your first article will appear here once you publish it.</p>
+        }
+      } @else {
+        <button (click)="load()">Reload posts</button>
+      }
+    }
+    <section *appHasRole="'admin'">
+      <h2>Moderation · {{ others().length }}</h2>
+      <p>Posts by other authors. Only their authors can edit them.</p>
+      @for (p of others(); track p.id) {
+        <div class="list">
+          <img class="round" [src]="p.imageUrl" alt="" />
+          <a [routerLink]="['/blog', p.id]"
+            ><small>{{ p.author }}</small
+            ><strong>{{ p.title }}</strong></a
+          >
+          <button type="button" [disabled]="busy()" (click)="remove(p)">Delete</button>
+        </div>
+      } @empty {
+        <p>No other authors’ posts yet.</p>
+      }
+    </section>
+  </main>
+</div>

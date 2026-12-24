@@ -7,31 +7,31 @@
     </a>
 
     <!-- Loading state -->
-@if (postState().status === 'loading') {
+    @if (postState().status === 'loading') {
 
-  <p class="post-message">Loading article...</p>
+      <p class="post-message">Loading article...</p>
 
-} @else if (postState().status === 'error') {
+    } @else if (postState().status === 'error') {
 
-  <!-- Server error -->
-  <div class="post-error" role="alert">
+      <!-- Server error -->
+      <div class="post-error" role="alert">
 
-    <h2>Something went wrong</h2>
+        <h2>Something went wrong</h2>
 
-    <p>Unable to load the article. Please try again later.</p>
+        <p>Unable to load the article. Please try again later.</p>
 
-    <button
-      type="button"
-      class="retry-button"
-      (click)="retry()"
-    >
-      <span aria-hidden="true">↻</span>
-      Try again
-    </button>
+        <button
+          type="button"
+          class="retry-button"
+          (click)="retry()"
+        >
+          <span aria-hidden="true">↻</span>
+          Try again
+        </button>
 
-  </div>
+      </div>
 
-} @else if (post(); as article) {
+    } @else if (post(); as article) {
 
       <!-- Article header -->
       <div class="article-header">
@@ -43,11 +43,19 @@
         <h1>{{ article.title }}</h1>
 
         <div class="article-meta">
-            <span>{{ article.author }}</span>
-            <span class="separator">·</span>
-            <span>{{ article.date | date:'MMMM d, y' }}</span>
-            <span class="meta-divider"></span>
-            <app-like-button [post]="article"></app-like-button>
+
+          <span>{{ article.author }}</span>
+
+          <span class="separator">·</span>
+
+          <span>{{ article.date | date:'MMMM d, y' }}</span>
+
+          <span class="separator">·</span><span>{{minutes()}} min read</span><span class="meta-divider"></span>
+
+          <app-like-button
+            [post]="article"
+          ></app-like-button>
+
         </div>
 
       </div>
@@ -55,34 +63,71 @@
       <!-- Article cover -->
       <div class="article-cover">
         <img
-        [src]="article.coverUrl ?? article.imageUrl"
-        [alt]="article.title"
+          [src]="article.coverUrl ?? article.imageUrl"
+          [alt]="article.title"
         />
       </div>
 
       <!-- Article content -->
-      <article class="article-content">
+    <article
+      #articleContent
+      class="article-content"
+    >
 
-        <p class="article-excerpt">
-          {{ article.excerpt }}
-        </p>
+      <p class="article-excerpt">
+        {{ article.excerpt }}
+      </p>
 
+      @if (article.blocks; as blocks) {
+
+        @if (blocks.length > 0) {
+
+          <!-- Structured article content -->
+          <app-article-content
+            [blocks]="blocks"
+          />
+
+        } @else {
+
+          <p class="article-text">
+            {{ article.content }}
+          </p>
+
+        }
+
+      } @else {
+
+        <!-- Legacy article content -->
         <p class="article-text">
           {{ article.content }}
         </p>
 
-      </article>
+      }
+
+    </article>
+
+      <!-- Reading progress -->
+      <app-reading-progress
+        [target]="articleContent"
+      />
+
+      <!-- Related articles -->
+      <app-related-articles
+        [currentPost]="article"
+      />
 
     } @else {
 
       <!-- Article not found -->
       <div class="post-message">
+
         <h2>Article not found</h2>
 
         <p>
           The article you are looking for does not exist
           or has been removed.
         </p>
+
       </div>
 
     }

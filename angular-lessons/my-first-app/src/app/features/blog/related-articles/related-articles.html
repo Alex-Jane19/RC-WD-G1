@@ -1,0 +1,80 @@
+@if (
+  postsResource.isLoading() ||
+  postsResource.error() ||
+  relatedPosts().length > 0
+) {
+  <section class="related-section">
+
+    <!-- Section header -->
+    <div class="related-header">
+
+      <h2>Related articles</h2>
+
+      <a routerLink="/blog" class="view-all">
+        View all articles
+        <span aria-hidden="true">→</span>
+      </a>
+
+    </div>
+
+    <!-- Loading state -->
+    @if (postsResource.isLoading()) {
+
+      <p class="related-message">
+        Loading related articles...
+      </p>
+
+    } @else if (postsResource.error()) {
+
+      <!-- Error state -->
+      <div class="related-message" role="alert">
+
+        <p>Unable to load related articles.</p>
+
+        <button
+          type="button"
+          class="retry-button"
+          (click)="postsResource.reload()"
+        >
+          ↻ Try again
+        </button>
+
+      </div>
+
+    } @else {
+
+      <!-- Related article cards -->
+      <div class="related-grid">
+
+        @for (post of relatedPosts(); track post.id) {
+
+          <a
+            class="related-card"
+            [routerLink]="['/blog', post.id]"
+          >
+
+            <div class="related-image">
+              <img
+                [src]="post.imageUrl"
+                [alt]="post.title"
+                loading="lazy"
+              />
+            </div>
+
+            <small>
+              {{ post.category }} ·
+              {{ post.date | date:'MMM d, y' }}
+            </small>
+
+            <h3>{{ post.title }}</h3>
+
+          </a>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+}

@@ -11,7 +11,131 @@
       "coverUrl": "evergreen/art/covers/1.webp",
       "author": "Evergreen Studio",
       "likesCount": 0,
-      "isLiked": false
+      "isLiked": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Imagine opening a blog article, reading something useful and clicking the small heart beside its publication date. The heart changes color, the number of likes increases, and the interface immediately reflects your action."
+        },
+        {
+          "type": "paragraph",
+          "text": "It feels like a simple interaction. Behind the scenes, however, the application needs to keep its data and visual elements synchronized. As an application grows, managing these relationships becomes increasingly important."
+        },
+        {
+          "type": "paragraph",
+          "text": "Angular signals provide a straightforward way to manage reactive state. In this article, we will explore how they work by building a small feature inspired by the like button in our own Evergreen Studio blog."
+        },
+        {
+          "type": "heading",
+          "text": "What are Angular signals?"
+        },
+        {
+          "type": "paragraph",
+          "text": "A signal is a reactive container that holds a value. That value might be a number, a string, a boolean, or even a complex object representing an article or a user profile."
+        },
+        {
+          "type": "paragraph",
+          "text": "When Angular reads a signal in a template or another reactive computation, it tracks the relationship between the signal and the code that depends on it. When the value changes, Angular knows which consumers may need to update."
+        },
+        {
+          "type": "paragraph",
+          "text": "This makes signals particularly useful for interactive interfaces. Search fields, category filters, counters and notification badges are all common examples of features that depend on changing application state."
+        },
+        {
+          "type": "heading",
+          "text": "Start with a signal"
+        },
+        {
+          "type": "paragraph",
+          "text": "Let us begin with a simple counter that represents the number of likes an article has received. We can create a writable signal inside an Angular component and give it an initial value of zero."
+        },
+        {
+          "type": "code",
+          "language": "TypeScript",
+          "code": "import { Component, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-like-counter',\n  templateUrl: './like-counter.html',\n})\nexport class LikeCounter {\n  readonly likes = signal(0);\n\n  addLike(): void {\n    this.likes.update(count => count + 1);\n  }\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "The signal function creates a reactive value. TypeScript automatically infers that our signal contains a number because its initial value is zero."
+        },
+        {
+          "type": "paragraph",
+          "text": "Notice that we declared the property as readonly. This prevents us from accidentally replacing the signal itself while still allowing us to update the value stored inside it."
+        },
+        {
+          "type": "heading",
+          "text": "Reading signals in a template"
+        },
+        {
+          "type": "paragraph",
+          "text": "Once we have created a signal, we can display its current value directly in our component template. Reading a signal looks like calling a function, which makes reactive values easy to recognize."
+        },
+        {
+          "type": "code",
+          "language": "HTML",
+          "code": "<button type=\"button\" (click)=\"addLike()\">\n  Like · {{ likes() }}\n</button>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every time the reader clicks the button, Angular calls the addLike method. The signal receives a new value, and the template displays the updated number."
+        },
+        {
+          "type": "paragraph",
+          "text": "We do not need to locate the button manually, access its text content or write additional code to refresh the interface. Angular manages the connection between the template and the signal."
+        },
+        {
+          "type": "heading",
+          "text": "Updating values"
+        },
+        {
+          "type": "paragraph",
+          "text": "Writable signals provide two particularly useful methods for changing their values: set() and update(). Choosing between them depends on how the next value is calculated."
+        },
+        {
+          "type": "paragraph",
+          "text": "The set() method is useful when we already know the exact value we want to assign. For example, resetting a counter to zero or selecting a specific blog category can be handled with set()."
+        },
+        {
+          "type": "paragraph",
+          "text": "The update() method receives the current value and returns a new one. This makes it convenient for increasing a counter, toggling a boolean or adding a new item to an existing collection."
+        },
+        {
+          "type": "tip",
+          "text": "Use set() when you know the next value. Use update() when the next value depends on the previous one. For arrays and objects, remember to return a new reference so that changes can be detected reliably."
+        },
+        {
+          "type": "heading",
+          "text": "Derived values with computed()"
+        },
+        {
+          "type": "paragraph",
+          "text": "Real applications often contain information that can be calculated from existing data. Consider the article statistics displayed on our blog page. The total number of visible articles depends on the selected category and the current search query."
+        },
+        {
+          "type": "paragraph",
+          "text": "Angular provides computed() for these situations. A computed signal derives its value from other signals and remembers the result until one of its dependencies changes."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the Evergreen Studio blog, we use this approach to calculate the number of visible articles and their combined likes. When a reader changes a filter or likes an article, the statistics can reflect the updated data without a separate synchronization method."
+        },
+        {
+          "type": "heading",
+          "text": "Where to go next"
+        },
+        {
+          "type": "paragraph",
+          "text": "Our example demonstrates the basic relationship between reactive state and a user interface. A complete like feature also needs to remember whether the current reader has already liked an article and handle communication with a server."
+        },
+        {
+          "type": "paragraph",
+          "text": "Try extending the example by adding a boolean signal that represents the liked state. Allow the reader to remove a like, prevent the counter from becoming negative and change the appearance of the button when it is active."
+        },
+        {
+          "type": "paragraph",
+          "text": "As you continue building Angular applications, look for values that change over time and identify which parts of your interface depend on them. Understanding these relationships is one of the most useful steps toward building predictable, maintainable applications."
+        }
+      ]
     },
     {
       "id": 2,
@@ -24,7 +148,66 @@
       "coverUrl": "evergreen/art/covers/2.webp",
       "author": "Evergreen Studio",
       "likesCount": 0,
-      "isLiked": false
+      "isLiked": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Open a book at a random page and hold it at arm’s length. The words blur together, but you can still pick out a chapter title, a paragraph break and perhaps a short quotation. A web page needs that same sense of order, even when its width changes every few seconds."
+        },
+        {
+          "type": "heading",
+          "text": "Try the difficult words first"
+        },
+        {
+          "type": "paragraph",
+          "text": "Our first typography test for Evergreen used a single word: Studio. It looked lovely in almost every typeface we tried. Then we replaced it with “A practical guide to Angular signals” and watched the last word fall onto a line of its own. That was a more useful test."
+        },
+        {
+          "type": "paragraph",
+          "text": "Collect the longest title, a date, a category, an error message and two paragraphs from the actual project. Put them on one page without images. Can you tell which title belongs to which paragraph? A little space above a heading often does more than making the letters heavier."
+        },
+        {
+          "type": "heading",
+          "text": "Choose a voice for each job"
+        },
+        {
+          "type": "paragraph",
+          "text": "Source Serif 4 gives our titles a distinctive shape. Its changes in stroke width make a large heading interesting even when every letter is the same dark green. Roboto handles the quieter work of navigation, form labels and running text."
+        },
+        {
+          "type": "paragraph",
+          "text": "Try swapping the two on a copy of the page. Look at the lowercase letters in a long paragraph and the digits in a date. Notice how the same numeric font size can feel quite different when the visible heights of the letters change."
+        },
+        {
+          "type": "heading",
+          "text": "Give the lines room to breathe"
+        },
+        {
+          "type": "paragraph",
+          "text": "We use a flexible title size and a comfortable line height for body text. The middle value in clamp() responds to the available viewport width. The other two values keep the heading within a useful range."
+        },
+        {
+          "type": "code",
+          "language": "CSS",
+          "code": "h2 {\n  font-size: clamp(1.75rem, 3vw, 2.4rem);\n  line-height: 1.2;\n  text-wrap: balance;\n}"
+        },
+        {
+          "type": "tip",
+          "text": "Zoom in and tab through your form. If the error message wraps, the next field should move down with it. Avoid a fixed height for text that may grow."
+        },
+        {
+          "type": "heading",
+          "text": "Test the pauses"
+        },
+        {
+          "type": "paragraph",
+          "text": "Read a section aloud. When you stop to think, look at the spacing on the screen. A paragraph break can mark the end of an example. A wider gap can announce a new idea. Readers learn those patterns quickly, so repeat them throughout the article."
+        },
+        {
+          "type": "paragraph",
+          "text": "Finally, try the page before its custom fonts finish loading. A useful fallback keeps the title readable and the controls easy to find while the preferred typeface arrives."
+        }
+      ]
     },
     {
       "id": 3,
@@ -37,7 +220,53 @@
       "coverUrl": "evergreen/art/covers/3.webp",
       "author": "Evergreen Studio",
       "likesCount": 0,
-      "isLiked": false
+      "isLiked": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The first thing on our desk most mornings is a sheet of paper folded into thirds. Each panel is just wide enough for a rough phone screen. It is where we sketch the small decisions that can disappear inside a polished desktop layout."
+        },
+        {
+          "type": "heading",
+          "text": "A morning with one question"
+        },
+        {
+          "type": "paragraph",
+          "text": "On the day we worked on the blog, our question was simple. What should happen when someone finishes reading? We drew a back link, a list of categories and a pair of article covers. Then we passed the page around and asked each person where they would go next."
+        },
+        {
+          "type": "paragraph",
+          "text": "One reader wanted another Angular tutorial. Another wanted to see how a developer’s choices affected the design. That gave us the rule for our recommendations. Start with a story from the same category and leave room for a different subject when the list is short."
+        },
+        {
+          "type": "quote",
+          "text": "A sketch earns its place when it helps someone ask a better question."
+        },
+        {
+          "type": "heading",
+          "text": "Moving from paper to a browser"
+        },
+        {
+          "type": "paragraph",
+          "text": "By lunch the sketches had become two small cards. On a wide screen the first version stretched almost as far as the main cover. The pictures were lovely, but they made the last paragraph feel like a caption. We brought the cards in until their edges lined up with the text."
+        },
+        {
+          "type": "paragraph",
+          "text": "We keep a second browser window open at phone width. It gives us a running view of how the page changes as we adjust the layout. A title breaking across three lines is easier to handle while the component is still small."
+        },
+        {
+          "type": "heading",
+          "text": "The last ten minutes"
+        },
+        {
+          "type": "paragraph",
+          "text": "Before closing a task, we leave a short note about the decision. For this page the note includes the recommendation rule, the width of the reading column and a reminder to test an article with no related posts."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tomorrow a teammate can begin with that note, open the page and decide whether the idea still works. The folded paper goes into a drawer beside the desk. Sometimes we need it again."
+        }
+      ]
     },
     {
       "id": 4,
@@ -50,7 +279,87 @@
       "coverUrl": "evergreen/art/covers/4.webp",
       "author": "Evergreen Studio",
       "likesCount": 0,
-      "isLiked": false
+      "isLiked": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A heart appears next to every article in the blog. Open one of those articles and you will find the same heart beside the publication date. It looks simple until you try to change the interaction in both places at once."
+        },
+        {
+          "type": "heading",
+          "text": "Find the shared behaviour"
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose a reader clicks the heart twice while the first request is still travelling to the server. The interface should make it clear that the first click is being processed. The button should also tell a screen reader whether the article is currently liked."
+        },
+        {
+          "type": "paragraph",
+          "text": "A first implementation might put a click handler in the list and another in the article page. Both need the same loading state, accessible label and error behaviour. Moving those responsibilities into one component gives us a single place to test them."
+        },
+        {
+          "type": "heading",
+          "text": "Make the contract small"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine a button that knows only whether it is active and whether a request is pending. It reports a click to its parent. The parent can decide how to handle that event in a blog, a photo gallery or a reading list."
+        },
+        {
+          "type": "code",
+          "language": "TypeScript",
+          "code": "import { Component, input, output } from '@angular/core';\n\n@Component({\n  selector: 'app-heart',\n  templateUrl: './heart.html',\n})\nexport class Heart {\n  readonly active = input.required<boolean>();\n  readonly pending = input(false);\n  readonly toggle = output<void>();\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "A required input makes sense for the current state because a missing value would make the label misleading. The pending input has a natural default. Until someone starts a request, the button is available."
+        },
+        {
+          "type": "paragraph",
+          "text": "The output carries no value. A click simply tells the parent that the reader wants to change the current state. The parent already knows which article it displayed."
+        },
+        {
+          "type": "code",
+          "language": "HTML",
+          "code": "<button type=\"button\"\n  [disabled]=\"pending()\"\n  [attr.aria-pressed]=\"active()\"\n  (click)=\"toggle.emit()\">\n  Like\n</button>"
+        },
+        {
+          "type": "heading",
+          "text": "Decide who owns the data"
+        },
+        {
+          "type": "paragraph",
+          "text": "On a blog card, the parent could call a service and pass the updated state back to the button. That is a good choice when several parts of the page share a single source of data. A smaller application might put the service call inside a blog-specific component instead."
+        },
+        {
+          "type": "paragraph",
+          "text": "Our own LikeButton receives the article and works with BlogService. This keeps the list template short. The smaller Heart example above illustrates an alternative for a design library where a button should work without a blog service."
+        },
+        {
+          "type": "tip",
+          "text": "Write two examples of a component in use before adding a new input. If only one example needs the setting, see whether the parent can handle it with layout or content."
+        },
+        {
+          "type": "heading",
+          "text": "Test the awkward moments"
+        },
+        {
+          "type": "paragraph",
+          "text": "Set up a slow response, click twice and watch the count. Then try a failed request. A useful test checks whether the button becomes available again and the original count remains visible. Those details matter more to a reader than the particular method you used to update a signal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Next, put two different articles on screen. Like the second one. If both hearts change, some state has been shared too widely. Look for a single boolean stored in a service where a value keyed by article ID would be more appropriate."
+        },
+        {
+          "type": "heading",
+          "text": "Keep the first version modest"
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose a small part of your next page that appears twice. Extract the repeated markup, identify the values that change and give each event a clear name. Let a third use case guide the next change. You will have a much better idea of what belongs inside the component after using it in a real layout."
+        }
+      ]
     },
     {
       "id": 5,
@@ -63,7 +372,66 @@
       "coverUrl": "evergreen/art/covers/5.webp",
       "author": "Evergreen Studio",
       "likesCount": 0,
-      "isLiked": false
+      "isLiked": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "There is a narrow strip of warm light near the horizon of our cabin illustration. Most of the image is green, yet that small patch of peach is the first place many people look. We used the same observation when choosing colours for the blog."
+        },
+        {
+          "type": "heading",
+          "text": "Begin with a photograph or sketch"
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose an image with a mood you would like to keep. Pick the deepest shadow, a middle tone, the lightest part of the sky and one small detail that catches your eye. Put the four samples next to a real paragraph before deciding which ones belong in the interface."
+        },
+        {
+          "type": "paragraph",
+          "text": "We started with the colour of pine needles for headings and a pale paper tone for the background. The middle green worked well for dividers. The peach from the sun was lovely as an illustration accent but much too light for small text on the page."
+        },
+        {
+          "type": "heading",
+          "text": "Give each colour a role"
+        },
+        {
+          "type": "paragraph",
+          "text": "A name such as paper reminds us where a colour belongs. If we later decide to make the page a little warmer, one variable changes the background across the whole studio. The same approach makes it easier to review an unfamiliar component."
+        },
+        {
+          "type": "code",
+          "language": "CSS",
+          "code": ".eg {\n  --paper: #f8f9f5;\n  --ink: #102f1c;\n  --pine: #103f20;\n  --peach: #ffbc84;\n}"
+        },
+        {
+          "type": "paragraph",
+          "text": "Try applying those colours to an article card. Keep the title dark, let the illustration carry the warm accent and reserve the strongest filled button for the action you most want a visitor to find. Then stand back and see where your attention lands."
+        },
+        {
+          "type": "heading",
+          "text": "Look for missing information"
+        },
+        {
+          "type": "paragraph",
+          "text": "A selected filter needs to remain easy to identify in different lighting. On the blog we change the fill and text together, and the button also has a pressed state that assistive technology can read. On the navigation bar a short underline marks the current page."
+        },
+        {
+          "type": "tip",
+          "text": "Take a grayscale screenshot. If two controls become indistinguishable, try a border, an icon or a clearer label. Check text contrast separately in your browser tools."
+        },
+        {
+          "type": "heading",
+          "text": "Leave room for the next cover"
+        },
+        {
+          "type": "paragraph",
+          "text": "The real test arrived with a bright orange illustration for our typography article. For a moment, every accent on the page seemed to compete with the picture. We kept the surrounding controls quiet and let the illustration stand on its own."
+        },
+        {
+          "type": "paragraph",
+          "text": "A useful palette can accommodate a photograph, a geometric cover and a page of plain text. Open all three side by side before you settle on your final set of colours."
+        }
+      ]
     },
     {
       "id": 6,
@@ -76,7 +444,53 @@
       "coverUrl": "evergreen/art/covers/6.webp",
       "author": "Evergreen Studio",
       "likesCount": 0,
-      "isLiked": false
+      "isLiked": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A small change to a blog card can touch several parts of a project. Someone adjusts the design, someone updates a component, and someone else checks what happens on a phone. We begin by agreeing on one example everyone can try."
+        },
+        {
+          "type": "heading",
+          "text": "Write down the journey"
+        },
+        {
+          "type": "paragraph",
+          "text": "For the search feature, our example starts with a reader selecting Design and typing “type”. They open the matching article, read it and follow the back link. Should they see all six articles again or return to their original selection?"
+        },
+        {
+          "type": "paragraph",
+          "text": "That last step settled an important decision. We wanted the search query to survive a visit to an article. Keeping the filters in a shared Angular service made the behaviour easy to explain and easy to test."
+        },
+        {
+          "type": "heading",
+          "text": "Share a change while it is small"
+        },
+        {
+          "type": "paragraph",
+          "text": "We tend to separate a behaviour change from a visual polish pass. In the first review, a teammate can concentrate on the data flow. In the second, we compare the spacing, colour and typography with the original sketch."
+        },
+        {
+          "type": "quote",
+          "text": "The most useful review comment tells the author what you tried, what you expected and what you saw."
+        },
+        {
+          "type": "paragraph",
+          "text": "If a title runs out of room, include the title and the screen width in the comment. If a saved filter disappears, write down the exact sequence of clicks. The next person can repeat the same journey without guessing."
+        },
+        {
+          "type": "heading",
+          "text": "Check the published result"
+        },
+        {
+          "type": "paragraph",
+          "text": "A successful local build answers one question. Opening the published page answers another. The application might live under a longer address, the browser might still have an older page cached, or a local API might be missing from a static site."
+        },
+        {
+          "type": "paragraph",
+          "text": "We finish with a short walk through the public version. Open a direct article link, refresh it, return to the blog and find the same article through search. A few minutes spent following that route often reveal the small details that make a site pleasant to revisit."
+        }
+      ]
     }
   ]
 }
