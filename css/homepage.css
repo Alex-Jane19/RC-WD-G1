@@ -199,11 +199,6 @@ h3 {
   line-height: 24px;
   font-size: 14px;
 }
-.steps div:last-child:before {
-  content: "•";
-  background: #ffbf83;
-  color: #123e25;
-}
 .steps span {
   display: block;
   margin-top: 5px;
